@@ -1,0 +1,16 @@
+# Never bake secrets, logs or runtime files into the image
+.env
+*.env
+!sample.env
+cookies.txt
+*.session
+log.txt*
+downloads/
+banners/
+__pycache__/
+*.pyc
+.git
+.venv
+venv
+tests/
+unknown_errors.txt

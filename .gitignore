@@ -1,0 +1,40 @@
+# ── Secrets (never commit these) ─────────────────────
+.env
+*.env
+!sample.env
+cookies.txt
+*.session
+*.session-journal
+*.string
+
+# ── Python ───────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+build/
+dist/
+
+# ── Virtual environments ─────────────────────────────
+.venv/
+venv/
+env/
+
+# ── Bot runtime files ────────────────────────────────
+downloads/
+banners/
+log.txt
+*.log
+raw_files/
+cache/
+
+# ── Editors / OS ─────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+video_cache.json
+
+*.log
+log.txt*
