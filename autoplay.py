@@ -7,149 +7,117 @@
 # --------------------------------------------------------------------------------
 
 import asyncio
-import logging
-import random
-import uuid
 
-from ShizuMusic.core.queue import add_to_queue, queue_size
-from ShizuMusic.utils.youtube import search_yt
-from ShizuMusic.utils.formatters import iso_to_human, iso_to_sec
+from pyrogram import filters
+from pyrogram.enums import ParseMode
+from pyrogram.types import Message
 
-logger = logging.getLogger(__name__)
-
-# ── Per-chat state ────────────────────────────────────────────────────────────
-_autoplay_active:   dict[int, bool] = {}
-_autoplay_query:    dict[int, str]  = {}
-_autoplay_fetched:  dict[int, set]  = {}
-_autoplay_fetching: dict[int, bool] = {}
-
-BATCH_SIZE       = 10  
-REFETCH_THRESHOLD = 2  
-
-
-def is_autoplay(chat_id: int) -> bool:
-    return _autoplay_active.get(chat_id, False)
-
-
-def get_autoplay_query(chat_id: int) -> str:
-    return _autoplay_query.get(chat_id, "")
-
-
-def stop_autoplay(chat_id: int) -> None:
-    _autoplay_active.pop(chat_id, None)
-    _autoplay_query.pop(chat_id, None)
-    _autoplay_fetched.pop(chat_id, None)
-    _autoplay_fetching.pop(chat_id, None)
+from ShizuMusic import bot
+from ShizuMusic.core.autoplay import (
+    get_autoplay_query,
+    is_autoplay,
+    start_autoplay,
+    stop_autoplay,
+)
+from ShizuMusic.core.call import leave_vc
+from ShizuMusic.core.player import play_song
+from ShizuMusic.core.queue import peek_current, queue_size
+from ShizuMusic.modules.block import group_allowed, user_allowed
+from ShizuMusic.utils.formatters import short
+from ShizuMusic.utils.permissions import is_user_authorized
+from ShizuMusic.utils.msg import (
+    msg_edit,
+    msg_esc,
+    msg_heading,
+    msg_kv,
+    msg_note,
+    msg_send,
+)
 
 
-async def _fetch_more(chat_id: int, requester: str, requester_id: int) -> int:
-    if _autoplay_fetching.get(chat_id):
-        return 0
-    _autoplay_fetching[chat_id] = True
+@bot.on_message(
+    filters.group
+    & filters.regex(r"^/autoplay(?:@\w+)?(?:\s+(?P<q>.+))?$")
+    & group_allowed
+    & user_allowed
+)
+async def autoplay_cmd(_, message: Message) -> None:
 
-    query   = _autoplay_query.get(chat_id, "")
-    fetched = _autoplay_fetched.setdefault(chat_id, set())
-    added   = 0
-    variations = [
-        query,
-        f"{query} new songs",
-        f"{query} best songs",
-        f"{query} hits",
-        f"{query} latest",
-    ]
+    chat_id = message.chat.id
+    user    = message.from_user
+
+    if not await is_user_authorized(message):
+        await msg_send(
+            bot, chat_id,
+            msg_heading("⛔ ᴀᴅᴍɪɴ ᴏɴʟʏ")
+            + msg_note("ᴏɴʟʏ ɢʀᴏᴜᴘ ᴀᴅᴍɪɴs ᴄᴀɴ ᴜsᴇ /autoplay"),
+        )
+        return
+
+    match = message.matches[0]
+    query = (match.group("q") or "").strip()
+
+    if not query:
+        current_q = get_autoplay_query(chat_id)
+        if is_autoplay(chat_id) and current_q:
+            await msg_send(
+                bot, chat_id,
+                msg_heading("🔁 ᴀᴜᴛᴏᴘʟᴀʏ ɪs ᴀʟʀᴇᴀᴅʏ ʀᴜɴɴɪɴɢ")
+                + msg_kv([("ǫᴜᴇʀʏ", f"<code>{msg_esc(current_q)}</code>")])
+                + msg_note("ᴜsᴇ /end ᴛᴏ sᴛᴏᴘ ᴀᴜᴛᴏᴘʟᴀʏ ғɪʀsᴛ"),
+            )
+        else:
+            await msg_send(
+                bot, chat_id,
+                msg_heading("🔁 ᴀᴜᴛᴏᴘʟᴀʏ ᴜsᴀɢᴇ")
+                + msg_kv([("ᴜsᴀɢᴇ", "<code>/autoplay sidhu moose wala</code>")])
+                + msg_note("ᴛʜɪs ᴡɪʟʟ ᴄᴏɴᴛɪɴᴜᴏᴜsʟʏ ᴘʟᴀʏ sᴏɴɢs ᴀᴜᴛᴏᴍᴀᴛɪᴄᴀʟʟʏ"),
+            )
+        return
+
+    pm = await msg_send(
+        bot, chat_id,
+        msg_heading("🔁 sᴇᴛᴛɪɴɢ ᴜᴘ ᴀᴜᴛᴏᴘʟᴀʏ...")
+        + msg_kv([("ǫᴜᴇʀʏ", f"<code>{msg_esc(query)}</code>")]),
+    )
+
+    req    = user.first_name if user else "AutoPlay"
+    req_id = user.id         if user else 0
+
+    was_playing = queue_size(chat_id) > 0
+    count       = await start_autoplay(chat_id, query, req, req_id)
+
+    if count == 0:
+        stop_autoplay(chat_id)
+        await msg_edit(
+            pm,
+            msg_heading("❍ ᴀᴜᴛᴏᴘʟᴀʏ ғᴀɪʟᴇᴅ")
+            + msg_note("ɴᴏ sᴏɴɢs ᴡᴇʀᴇ ғᴏᴜɴᴅ, ᴘʟᴇᴀsᴇ ᴛʀʏ ᴀɢᴀɪɴ"),
+        )
+        return
+
+    first = peek_current(chat_id)
+
+    await msg_edit(
+        pm,
+        msg_heading("🔁 ᴀᴜᴛᴏᴘʟᴀʏ sᴛᴀʀᴛᴇᴅ")
+        + msg_kv([
+            ("ǫᴜᴇʀʏ", f"<code>{msg_esc(query)}</code>"),
+            ("ᴀᴅᴅᴇᴅ", f"{count} sᴏɴɢs ᴛᴏ ǫᴜᴇᴜᴇ"),
+        ])
+        + msg_note("ᴜsᴇ /end ᴛᴏ sᴛᴏᴘ ᴀᴜᴛᴏᴘʟᴀʏ"),
+    )
+
+    if not was_playing and first:
+        dm = await msg_send(
+            bot, chat_id,
+            msg_heading("❍ ɴᴏᴡ ᴘʟᴀʏɪɴɢ")
+            + msg_kv([("ᴛɪᴛʟᴇ", f"<code>{msg_esc(short(first['title']))}</code>")]),
+        )
+        await play_song(chat_id, dm, first)
 
     try:
-        for variation in variations:
-            if not is_autoplay(chat_id):
-                break
-            if added >= BATCH_SIZE:
-                break
+        await message.delete()
+    except Exception:
+        pass
 
-            try:
-                result = await search_yt(variation)
-
-                if isinstance(result, dict) and "playlist" in result:
-                    items = result["playlist"]
-                    random.shuffle(items)
-                    for item in items:
-                        if not is_autoplay(chat_id):
-                            break
-                        vid_url = item.get("link", "")
-                        vid_id  = vid_url.split("v=")[-1].split("&")[0] if "v=" in vid_url else vid_url
-                        if vid_id in fetched:
-                            continue
-                        fetched.add(vid_id)
-                        add_to_queue(chat_id, {
-                            "id":               uuid.uuid4().hex[:8],
-                            "url":              vid_url,
-                            "title":            item.get("title", "Unknown"),
-                            "duration":         iso_to_human(item.get("duration", "PT0S")),
-                            "duration_seconds": iso_to_sec(item.get("duration", "PT0S")),
-                            "requester":        f"🔁 AutoPlay",
-                            "requester_id":     requester_id,
-                            "thumbnail":        item.get("thumbnail", ""),
-                        })
-                        added += 1
-                        if added >= BATCH_SIZE:
-                            break
-
-                else:
-                    # Single track
-                    url, title, dur_iso, thumb = result
-                    vid_id = url.split("v=")[-1].split("&")[0] if "v=" in url else url
-                    if vid_id not in fetched:
-                        fetched.add(vid_id)
-                        add_to_queue(chat_id, {
-                            "id":               uuid.uuid4().hex[:8],
-                            "url":              url,
-                            "title":            title,
-                            "duration":         iso_to_human(dur_iso),
-                            "duration_seconds": iso_to_sec(dur_iso),
-                            "requester":        f"🔁 AutoPlay",
-                            "requester_id":     requester_id,
-                            "thumbnail":        thumb,
-                        })
-                        added += 1
-
-            except Exception as e:
-                logger.warning(f"[AutoPlay] fetch variation '{variation}': {e}")
-                continue
-
-    finally:
-        _autoplay_fetching[chat_id] = False
-
-    logger.info(f"[AutoPlay] {chat_id}: +{added} songs added")
-    return added
-
-
-async def start_autoplay(
-    chat_id:      int,
-    query:        str,
-    requester:    str,
-    requester_id: int,
-    exclude_ids:  set | None = None,
-) -> int:
-    """exclude_ids: video ids that must not be added again (e.g. what is already queued)."""
-    stop_autoplay(chat_id)
-
-    _autoplay_active[chat_id]  = True
-    _autoplay_query[chat_id]   = query
-    _autoplay_fetched[chat_id] = set(exclude_ids or ())
-
-    count = await _fetch_more(chat_id, requester, requester_id)
-    return count
-
-
-async def maybe_refetch(
-    chat_id:      int,
-    requester:    str,
-    requester_id: int,
-) -> None:
-    if not is_autoplay(chat_id):
-        return
-    if _autoplay_fetching.get(chat_id):
-        return
-    if queue_size(chat_id) <= REFETCH_THRESHOLD:
-        asyncio.create_task(
-            _fetch_more(chat_id, requester, requester_id)
-        )
