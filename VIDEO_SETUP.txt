@@ -1,0 +1,28 @@
+CUSTOM VIDEO SETUP
+===================
+
+START VIDEO
+-----------
+Put your custom start video here:
+ShizuMusic/assets/start_video.mp4
+
+PLAYER SNAP VIDEOS
+------------------
+Put all 8 custom snap videos here:
+ShizuMusic/assets/player_videos/
+
+The bot randomly selects a player video for each NEW song and avoids
+repeating the immediately previous video in the same chat.
+
+You can also use environment variables:
+START_VIDEO=path-or-https-url
+PLAYER_VIDEO_DIR=folder
+PLAYER_VIDEOS=video1.mp4,video2.mp4,https://example.com/video3.mp4
+
+PREMIUM CUSTOM EMOJI
+--------------------
+Set:
+CUSTOM_EMOJI_ID=YOUR_CUSTOM_EMOJI_ID
+
+Every inline button gets icon_custom_emoji_id automatically when the value
+is numeric. Every inline button defaults to style="primary".
