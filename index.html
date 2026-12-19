@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-th="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#000000">
+<title>Isha Tunes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/app/s/app.css?v=__V__">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<div id="boot-splash" aria-hidden="true">
+  <div class="bs-glow"></div>
+  <div class="bs-logo"><img src="/app/s/logo.jpg?v=__V__" alt=""></div>
+  <div class="bs-name">Isha Tunes</div>
+  <div class="bs-type"><span>Powered by VTH Network</span></div>
+  <div class="bs-bar"><i></i></div>
+</div>
+<div id="bgfx"></div>
+<main id="panes">
+  <section class="pane" id="p-home" data-pane="home"></section>
+  <section class="pane" id="p-search" data-pane="search"></section>
+  <section class="pane" id="p-lib" data-pane="lib"></section>
+  <section class="pane" id="p-me" data-pane="me"></section>
+</main>
+<div id="stack"></div>
+
+<div id="mini" role="button" aria-label="Open player">
+  <div class="art spin" id="mart"><img id="mc" alt=""><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
+  <div class="mt" id="mm"></div>
+  <button class="ib" id="mp" data-a="toggle" aria-label="Play or pause"></button>
+  <button class="ib" id="mn" data-a="next" aria-label="Next song"></button>
+  <button class="ib x" id="mx" data-a="miniclose" aria-label="Close player"></button>
+  <div class="bar"><i id="mb"></i></div>
+</div>
+<nav id="tabs" aria-label="Main"></nav>
+
+<div id="npdim" data-a="npclose"></div>
+<section id="np" data-v="" aria-label="Now playing">
+  <div class="npbg"><i></i><i></i><i></i></div>
+  <div class="nptop"><button class="nb" id="npx" data-a="npclose" aria-label="Close"></button><div class="ctr"><div class="grab" id="grab"></div><small id="npsrc">Playing from queue</small></div><span class="nb" style="visibility:hidden" aria-hidden="true"></span></div>
+  <div id="stage"><div id="artw"><img id="nc" alt=""></div></div>
+  <div class="mhead"><div class="art"><img id="nc2" alt=""></div><div class="tinfo" style="flex:1;min-width:0"><div class="t"><b class="ell" id="nt2" style="font-size:18px"></b><span class="ell" id="na2" style="font-size:16px"></span></div><button class="nb" id="nf2" data-a="npfav" aria-label="Favorite"></button><button class="nb" data-a="npmenu" id="npm2" aria-label="More"></button></div></div>
+  <div id="lyr"></div><div id="qv"></div>
+  <div class="tinfo" id="tinfo"><div class="t"><b class="ell" id="nt"></b><span class="ell lk" id="na" data-a="npartist"></span></div><button class="nb" id="nf" data-a="npfav" aria-label="Favorite"></button><button class="nb" id="npm" data-a="npmenu" aria-label="More"></button></div>
+  <div style="height:12px;flex:none"></div>
+  <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Seek">
+  <div class="tm"><span id="t1">0:00</span><span id="t2">-0:00</span></div>
+  <div class="ctl"><button id="pv" data-a="prev" aria-label="Previous"></button><button class="big" id="pp" data-a="toggle" aria-label="Play or pause"></button><button id="nx" data-a="next" aria-label="Next"></button></div>
+  <div class="brow"><button id="sh" data-a="shuffle" aria-label="Shuffle"></button><button id="bl" data-a="view" data-v="lyr" aria-label="Lyrics"></button><button id="bq" data-a="view" data-v="q" aria-label="Queue"></button><button id="rp" data-a="repeat" aria-label="Repeat"></button></div>
+  <div class="voln"><span id="vi"></span><input type="range" id="vol" min="0" max="100" value="100" aria-label="Volume"></div>
+</section>
+
+<div id="sheet"><div id="shc"></div></div>
+<div id="toast" role="status"></div>
+<script src="/app/s/app.js?v=__V__"></script>
+</body>
+</html>
