@@ -1,5 +1,5 @@
 'use strict';
-/* ═══════════ Isha Tunes · Mini App ═══════════ */
+/* ═══════════ Nitya Tunes · Mini App ═══════════ */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -74,7 +74,7 @@ async function api(p,body,ms=30000){
 async function login(quiet){
   try{const r=await fetch('/api/me',{headers:{'X-Init':tg.initData||''}});if(!r.ok)throw 0;ME=await r.json();TOK=ME.token;return true}
   catch(e){if(!quiet)bootMsg();return false}}
-function bootMsg(){hideSplash();const d=document.createElement('div');d.className='boot';d.innerHTML=`${ic('note',56)}<b>Open ${esc(CFG.name||'Isha Tunes')} from Telegram</b><span class="dim">This music app works inside the Telegram bot.${CFG.link?'':' Send /app to the bot to open it.'}</span>${CFG.link?`<a class="btn" href="${esc(CFG.link)}">Open the bot</a>`:''}`;document.body.appendChild(d)}
+function bootMsg(){hideSplash();const d=document.createElement('div');d.className='boot';d.innerHTML=`${ic('note',56)}<b>Open ${esc(CFG.name||'Nitya Tunes')} from Telegram</b><span class="dim">This music app works inside the Telegram bot.${CFG.link?'':' Send /app to the bot to open it.'}</span>${CFG.link?`<a class="btn" href="${esc(CFG.link)}">Open the bot</a>`:''}`;document.body.appendChild(d)}
 function toast(t,ms=2400){const e=$('#toast');e.textContent=t;e.className='s';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',ms)}
 
 /* ── boot splash: shown inline in the HTML so it paints instantly, hidden once real content is ready ── */
@@ -236,7 +236,7 @@ const ACT={
  async rm(){const pid=SS.ctx.pl;closeSheet();if(await plOp({op:'rm',id:pid,vid:SS.s.id}))openPlaylist(pid)},
  async up(){movePl(-1)},async dn(){movePl(1)},
  sh(){closeSheet();shareSong(SS.s)}};
-function shareSong(s){const u=`https://youtu.be/${s.id}`;try{if(tg.openTelegramLink)tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(s.t+' · '+(s.a||'')+' — via '+(CFG.name||'Isha Tunes'))}`);else navigator.clipboard?.writeText(u).then(()=>toast('Link copied'))}catch(e){}}
+function shareSong(s){const u=`https://youtu.be/${s.id}`;try{if(tg.openTelegramLink)tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(s.t+' · '+(s.a||'')+' — via '+(CFG.name||'Nitya Tunes'))}`);else navigator.clipboard?.writeText(u).then(()=>toast('Link copied'))}catch(e){}}
 async function movePl(d){const pid=SS.ctx.pl,p=LIB.playlists.find(x=>x.id==pid);if(!p)return;const ids=p.tracks.map(t=>t.id),i=ids.indexOf(SS.s.id),j=i+d;if(i<0||j<0||j>=ids.length){toast(d<0?'Already first':'Already last',1200);return}[ids[i],ids[j]]=[ids[j],ids[i]];closeSheet();if(await plOp({op:'order',id:pid,ids}))openPlaylist(pid)}
 
 /* ═══════════ components ═══════════ */
@@ -421,7 +421,7 @@ function renderMe(quiet){const p=$('#p-me'),L=LIB,sc=p.scrollTop;const streak=st
   ${tg.isVersionAtLeast?.('8.0')?`<button data-a="full"><span>Full screen<small>Hide Telegram’s top bar</small></span><div class="sw${ST.full?' on':''}"></div></button>`:''}<button data-a="lite"><span>Reduce effects<small>Smoother on slower phones</small></span><div class="sw${ST.lite?' on':''}"></div></button></div>
   ${sh('Playback')}<div class="grp gl"><button data-a="autoplay"><span>Autoplay<small>Keep going with similar songs when the queue ends</small></span><div class="sw${ST.autoplay?' on':''}"></div></button><button data-a="speed"><span>Playback speed</span><span class="dim">${ST.speed}×</span></button><button data-a="sleep"><span>Sleep timer</span><span class="dim">${SLEEP?'On':'Off'}</span></button></div>
   ${sh('Data')}<div class="grp gl"><button data-a="clearhist" class="acc"><span>Clear listening history</span></button><button data-a="clearsearch"><span>Clear recent searches</span></button></div>
-  <div style="text-align:center;margin:26px 0 6px" class="dim"><b style="color:var(--fg)">${esc(CFG.name||'Isha Tunes')}</b><br>Made by <span class="acc" data-a="tl" data-u="https://t.me/valriks">Valriks</span></div>`;
+  <div style="text-align:center;margin:26px 0 6px" class="dim"><b style="color:var(--fg)">${esc(CFG.name||'Nitya Tunes')}</b><br>Made by <span class="acc" data-a="tl" data-u="https://t.me/Nityamuscbot">𓆩꯭𝐌𝗮𝘅𝘅𓏲</span></div>`;
   p.scrollTop=sc;if(!quiet)$$('.stat b[data-n]',p).forEach(countUp);markPlaying()}
 
 /* ═══════════ render / tabs ═══════════ */
