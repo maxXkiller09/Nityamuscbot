@@ -16,7 +16,7 @@ MONGO_DB_URL    = os.environ["MONGO_DB_URL"]
 OWNER_ID        = int(os.environ["OWNER_ID"])
 SUPPORT_GROUP = "https://t.me/Nityamuscbot"
 # ── Optional ──────────────────────────────────────────────────────────────────
-BOT_NAME         = os.getenv("BOT_NAME", "IsʜᴀTᴜɴᴇs")
+BOT_NAME         = os.getenv("BOT_NAME", "Nitya Tunes")
 BOT_LINK         = os.getenv("BOT_LINK", "https://t.me/Nityamuscbot")
 UPDATES_CHANNEL  = os.getenv("UPDATES_CHANNEL", "https://t.me/Nityamuscbot")
 LOGGER_ID        = int(os.getenv("LOGGER_ID", "0"))
