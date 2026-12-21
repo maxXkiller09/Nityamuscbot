@@ -184,24 +184,23 @@ def build_kb(chat_id: int, song: dict) -> InlineKeyboardMarkup:
     elapsed = min(get_position(chat_id), total) if total else 0
     paused = is_paused(chat_id)
 
+    from ShizuMusic.core.autoplay import is_autoplay
     rows = [
         [btn(progress_bar(elapsed, total), callback_data="noop", style="success")],
         [
-            btn(
-                "▶" if paused else "Ⅱ",
-                callback_data="resume" if paused else "pause", style="primary"
-            ),
-            btn("↻", callback_data="loop",style="primary"),
-            btn("▸▸I", callback_data="skip",style="primary"),
-            btn("□", callback_data="stop",style="primary"),
+            btn("▶" if paused else "Ⅱ", callback_data="resume" if paused else "pause", style="primary"),
+            btn("↻", callback_data="loop", style="primary"),
+            btn("⏭", callback_data="skip", style="primary"),
+            btn("⏹", callback_data="stop", style="danger"),
         ],
         [
-            btn("❤", callback_data="fav|add", style="danger"),
-            btn("SHUFFLE", callback_data="shuffle", style="success"),
-            btn("QUEUE", callback_data="queue",style="success"),
+            btn("AUTOPLAY: YES" if is_autoplay(chat_id) else "AUTOPLAY: NO",
+                callback_data="autoplay_status", style="success" if is_autoplay(chat_id) else "primary"),
+            btn("SUPPORT", url=config.SUPPORT_GROUP, style="primary"),
         ],
         [
-            btn("≡ CLOSE ≡", callback_data="close_player",style="danger"),
+            btn("CLOSE", callback_data="close_player", style="danger"),
+            btn("UPDATE", url=config.UPDATES_CHANNEL, style="primary"),
         ],
     ]
     return InlineKeyboardMarkup(rows)
