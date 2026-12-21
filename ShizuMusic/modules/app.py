@@ -14,9 +14,9 @@ async def app_cmd(_, message):
     if not config.WEBAPP_URL:
         return await message.reply_text("Mini App is not configured yet (set WEBAPP_URL).")
     await message.reply_text(
-        "🎧 <b>Isha Tunes - your music, playlists and favorites in one app.</b>",
+        "🎧 <b>Nitya Tunes - your music, playlists and favorites in one app.</b>",
         parse_mode=ParseMode.HTML,
         reply_markup=InlineKeyboardMarkup([[
-            btn("🎧 Open Isha Tunes", web_app=WebAppInfo(url=f"{config.WEBAPP_URL}/app"), style="primary")
+            btn("🎧 Open Nitya Tunes", web_app=WebAppInfo(url=f"{config.WEBAPP_URL}/app"), style="primary")
         ]]),
     )
