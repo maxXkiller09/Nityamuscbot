@@ -188,7 +188,8 @@ def build_kb(chat_id: int, song: dict) -> InlineKeyboardMarkup:
     rows = [
         [btn(progress_bar(elapsed, total), callback_data="noop", style="success")],
         [
-            btn("▶" if paused else "Ⅱ", callback_data="resume" if paused else "pause", style="primary"),
+            btn("▶", callback_data="resume", style="primary"),
+            btn("Ⅱ", callback_data="pause", style="primary"),
             btn("↻", callback_data="loop", style="primary"),
             btn("⏭", callback_data="skip", style="primary"),
             btn("⏹", callback_data="stop", style="danger"),
