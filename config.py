@@ -14,11 +14,11 @@ BOT_TOKEN       = os.environ["BOT_TOKEN"]
 STRING_SESSION  = os.environ["STRING_SESSION"]
 MONGO_DB_URL    = os.environ["MONGO_DB_URL"]
 OWNER_ID        = int(os.environ["OWNER_ID"])
-SUPPORT_GROUP = "https://t.me/ishatunes"
+SUPPORT_GROUP = "https://t.me/Nityamuscbot"
 # ── Optional ──────────────────────────────────────────────────────────────────
 BOT_NAME         = os.getenv("BOT_NAME", "IsʜᴀTᴜɴᴇs")
-BOT_LINK         = os.getenv("BOT_LINK", "https://t.me/ishatunesbot")
-UPDATES_CHANNEL  = os.getenv("UPDATES_CHANNEL", "https://t.me/ishatunes")
+BOT_LINK         = os.getenv("BOT_LINK", "https://t.me/Nityamuscbot")
+UPDATES_CHANNEL  = os.getenv("UPDATES_CHANNEL", "https://t.me/Nityamuscbot")
 LOGGER_ID        = int(os.getenv("LOGGER_ID", "0"))
 PING_IMG_URL     = os.getenv("PING_IMG_URL", "https://files.catbox.moe/psyijg.jpg",)
 # Public https URL of your Heroku app (no trailing slash) - the Mini App lives at <WEBAPP_URL>/app
