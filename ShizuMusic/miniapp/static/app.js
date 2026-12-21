@@ -74,7 +74,7 @@ async function api(p,body,ms=30000){
 async function login(quiet){
   try{const r=await fetch('/api/me',{headers:{'X-Init':tg.initData||''}});if(!r.ok)throw 0;ME=await r.json();TOK=ME.token;return true}
   catch(e){if(!quiet)bootMsg();return false}}
-function bootMsg(){hideSplash();const d=document.createElement('div');d.className='boot';d.innerHTML=`${ic('note',56)}<b>Open ${esc(CFG.name||'Nitya Tunes')} from Telegram</b><span class="dim">This music app works inside the Telegram bot.${CFG.link?'':' Send /app to the bot to open it.'}</span>${CFG.link?`<a class="btn" href="${esc(CFG.link)}">Open the bot</a>`:''}`;document.body.appendChild(d)}
+function bootMsg(){hideSplash();const d=document.createElement('div');d.className='boot';d.innerHTML=`${ic('note',56)}<b>Open Nitya Tunes from Telegram</b><span class="dim">This music app works inside the Telegram bot.${CFG.link?'':' Send /app to the bot to open it.'}</span>${CFG.link?`<a class="btn" href="${esc(CFG.link)}">Open the bot</a>`:''}`;document.body.appendChild(d)}
 function toast(t,ms=2400){const e=$('#toast');e.textContent=t;e.className='s';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',ms)}
 
 /* ── boot splash: shown inline in the HTML so it paints instantly, hidden once real content is ready ── */
