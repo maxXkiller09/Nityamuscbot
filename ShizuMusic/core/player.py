@@ -730,7 +730,7 @@ async def _play_locked(chat_id: int, status_msg: Message | None, replay: bool) -
         ):
             try:
                 await status_msg.edit_text(
-                    f"<b>⏬ Preparing…</b>\n\n🎵 <b>{escape(short(str(song.get('title', '')), 60))}</b>",
+                    f"<b>🎧 Preparing…</b>\n\n🎵 <b>{escape(short(str(song.get('title', '')), 60))}</b>",
                     parse_mode=ParseMode.HTML,
                 )
             except Exception:
