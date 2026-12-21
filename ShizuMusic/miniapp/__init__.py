@@ -364,7 +364,7 @@ def clear(uid):
 
 @bp.get("/api/cfg")
 def cfg():
-    return jsonify(name=getattr(config, "BOT_NAME", "") or "Isha Tunes", link=getattr(config, "BOT_LINK", "") or "")
+    return jsonify(name=getattr(config, "BOT_NAME", "") or "Nitya Tunes", link=getattr(config, "BOT_LINK", "") or "")
 
 
 @bp.get("/api/suggest")
