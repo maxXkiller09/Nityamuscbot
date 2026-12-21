@@ -389,6 +389,15 @@ async def on_callback(client, cbq: CallbackQuery) -> None:
         await refresh_player(chat_id)
         return
 
+    if data == "autoplay_status":
+        from ShizuMusic.core.autoplay import get_autoplay_query, is_autoplay
+        query = get_autoplay_query(chat_id)
+        if is_autoplay(chat_id):
+            await cbq.answer(f"Autoplay is ON: {query or 'active'}", show_alert=True)
+        else:
+            await cbq.answer("Autoplay is OFF. Use /autoplay <query> to enable it.", show_alert=True)
+        return
+
     if data == "noop":
         await cbq.answer()
         return
