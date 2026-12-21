@@ -103,20 +103,23 @@ def media_block(kind: str, source: str, uploads: rt.Uploads | None = None) -> di
 def player_controls(*, paused: bool, loop: int, custom: bool = True, styles: bool = True) -> list[dict]:
     b = lambda label, style, **a: _btn(label, custom=custom, styles=styles, style=style, **a)  # noqa: E731
     loop_label = "↻ " + ("∞" if loop < 0 else f"{loop}x") if loop else "↻ Loop"
+    support = str(getattr(config, "SUPPORT_GROUP", "") or "").strip()
+    updates = str(getattr(config, "UPDATES_CHANNEL", "") or "").strip()
     return [
         rt.button_row([
-            b("▶ Resume" if paused else "⏸ Pause", "primary",
-              callback="resume" if paused else "pause"),
-            b(loop_label, "success" if loop else "primary", callback="loop"),
-            b("⏭ Skip", "primary", callback="skip"),
-            b("⏹ Stop", "danger", callback="stop"),
+            b("▶" if paused else "Ⅱ", "primary", callback="resume" if paused else "pause"),
+            b("↻", "primary", callback="loop"),
+            b("⏭", "primary", callback="skip"),
+            b("⏹", "danger", callback="stop"),
         ]),
         rt.button_row([
-            b("❤", "danger", callback="fav|add"),
-            b("🔀 Shuffle", "success", callback="shuffle"),
-            b("📋 Queue", "success", callback="queue"),
+            b("AUTOPLAY", "success", callback="autoplay_status"),
+            *([rt.button("SUPPORT", url=support)] if support.startswith(("https://","http://")) else []),
         ]),
-        rt.button_row([b("✕ Close", "danger", callback="close_player")]),
+        rt.button_row([
+            b("CLOSE", "danger", callback="close_player"),
+            *([rt.button("UPDATE", url=updates)] if updates.startswith(("https://","http://")) else []),
+        ]),
     ]
 
 
