@@ -107,7 +107,8 @@ def player_controls(*, paused: bool, loop: int, custom: bool = True, styles: boo
     updates = str(getattr(config, "UPDATES_CHANNEL", "") or "").strip()
     return [
         rt.button_row([
-            b("▶" if paused else "Ⅱ", "primary", callback="resume" if paused else "pause"),
+            b("▶", "primary", callback="resume"),
+            b("Ⅱ", "primary", callback="pause"),
             b("↻", "primary", callback="loop"),
             b("⏭", "primary", callback="skip"),
             b("⏹", "danger", callback="stop"),
