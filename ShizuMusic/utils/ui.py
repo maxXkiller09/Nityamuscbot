@@ -235,12 +235,12 @@ def player_caption(
 
     header = "Paused" if paused else "Started Streaming"
     lines = [
+        f"🦋 <i><b>{header}</b></i>",
         f"🎵 <i><b>Title:</b></i> {_title_html(song)}",
         f"⏱ <i><b>Duration:</b></i> "
         f"{escape(duration_raw)} <i>MINUTES</i>",
         f"🎧 <i><b>Requested by:</b></i> "
         f"{_requester_html(song)}",
-        f"<i><b>{header}</b></i>",
     ]
 
     if position:
